@@ -1,0 +1,6 @@
+node_modules/
+temporary screenshots/
+.DS_Store
+SR_Video/*.MOV
+SR_Video/*.mov
+.env

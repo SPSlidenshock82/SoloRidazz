@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solo Ridazz — Ride Solo. Connect Together.</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'sr-blue':    '#0093FF',
+            'sr-blue-mid':'#0070CC',
+            'sr-blue-deep':'#003A66',
+            'sr-slate':   '#596899',
+            'sr-silver':  '#c8ccd6',
+            'sr-dark':    '#0a0a0a',
+            'sr-card':    '#111318',
+          },
+          fontFamily: {
+            display: ['Rajdhani', 'sans-serif'],
+            body:    ['Barlow',   'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Barlow:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #0a0a0a;
+      color: #c8ccd6;
+      font-family: 'Barlow', sans-serif;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, h5 {
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+
+    /* ── Grain texture ── */
+    .grain { position: relative; }
+    .grain::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+      opacity: 0.045;
+    }
+
+    /* ── Nav ── */
+    .nav-glass {
+      background: rgba(10,10,10,0.82);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(0,147,255,0.1);
+    }
+    .nav-link {
+      color: rgba(200,204,214,0.65);
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 600;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      position: relative;
+      transition: color 0.2s ease;
+      text-decoration: none;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0;
+      width: 0; height: 1px;
+      background: #0093FF;
+      transition: width 0.25s ease;
+    }
+    .nav-link:hover { color: #0093FF; }
+    .nav-link:hover::after { width: 100%; }
+    .nav-link:focus-visible { outline: 2px solid #0093FF; outline-offset: 3px; border-radius: 2px; }
+
+    /* ── Buttons ── */
+    .btn-primary {
+      background: linear-gradient(135deg, #0093FF 0%, #0070CC 100%);
+      color: #fff;
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow:
+        0 4px 16px rgba(0,147,255,0.35),
+        0 2px 4px rgba(0,0,0,0.4),
+        inset 0 1px 0 rgba(255,255,255,0.15);
+      transition: transform 0.25s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.2s ease;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        0 8px 28px rgba(0,147,255,0.55),
+        0 4px 8px rgba(0,0,0,0.5),
+        inset 0 1px 0 rgba(255,255,255,0.2);
+    }
+    .btn-primary:focus-visible { outline: 2px solid #0093FF; outline-offset: 3px; }
+    .btn-primary:active { transform: translateY(0); box-shadow: 0 2px 8px rgba(0,147,255,0.3); }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid rgba(0,147,255,0.5);
+      color: #0093FF;
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.25s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    .btn-outline:hover {
+      background: rgba(0,147,255,0.1);
+      border-color: #0093FF;
+      transform: translateY(-2px);
+    }
+    .btn-outline:focus-visible { outline: 2px solid #0093FF; outline-offset: 3px; }
+    .btn-outline:active { transform: translateY(0); background: rgba(0,147,255,0.15); }
+
+    /* ── Hero ── */
+    .hero-bg {
+      background:
+        radial-gradient(ellipse 80% 55% at 50% -5%, rgba(0,147,255,0.16) 0%, transparent 65%),
+        radial-gradient(ellipse 40% 30% at 8%  90%, rgba(0,147,255,0.07) 0%, transparent 55%),
+        radial-gradient(ellipse 50% 40% at 92% 70%, rgba(89,104,153,0.1)  0%, transparent 55%),
+        #0a0a0a;
+    }
+
+    .logo-glow {
+      filter:
+        drop-shadow(0 0 28px rgba(0,147,255,0.6))
+        drop-shadow(0 0 56px rgba(0,147,255,0.28));
+    }
+
+    .text-glow {
+      text-shadow:
+        0 0 24px rgba(0,147,255,0.65),
+        0 0 48px rgba(0,147,255,0.3);
+    }
+
+    /* ── Cards ── */
+    .sr-card {
+      background: #111318;
+      border: 1px solid rgba(0,147,255,0.07);
+      box-shadow:
+        0 4px 8px rgba(0,0,0,0.45),
+        0 1px 3px rgba(0,0,0,0.6),
+        inset 0 1px 0 rgba(255,255,255,0.025);
+      transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1), border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .sr-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(0,147,255,0.22);
+      box-shadow:
+        0 14px 28px rgba(0,0,0,0.55),
+        0 4px 8px rgba(0,0,0,0.4),
+        0 0 22px rgba(0,147,255,0.07),
+        inset 0 1px 0 rgba(255,255,255,0.04);
+    }
+
+    /* ── Feature icon ── */
+    .feature-icon {
+      background: rgba(0,147,255,0.09);
+      border: 1px solid rgba(0,147,255,0.2);
+      width: 56px; height: 56px;
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* ── Divider ── */
+    .sr-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(0,147,255,0.18), transparent);
+    }
+
+    /* ── Section label ── */
+    .section-label {
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 600;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.28em;
+      color: #0093FF;
+    }
+
+    /* ── Image overlay ── */
+    .img-wrap { position: relative; overflow: hidden; }
+    .img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .img-wrap .overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.18) 55%, transparent 100%);
+      z-index: 1;
+    }
+    .img-wrap .color-layer {
+      position: absolute; inset: 0;
+      background: rgba(0,147,255,0.05);
+      mix-blend-mode: multiply;
+      z-index: 2;
+    }
+
+    /* ── Play button ── */
+    .play-btn {
+      position: absolute; inset: 0; z-index: 3;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .play-circle {
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      background: rgba(0,147,255,0.88);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 0 30px rgba(0,147,255,0.5), 0 4px 12px rgba(0,0,0,0.5);
+      transition: transform 0.25s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.2s ease;
+    }
+    .play-circle:hover { transform: scale(1.12); box-shadow: 0 0 45px rgba(0,147,255,0.7); }
+
+    /* ── Email input ── */
+    .sr-input {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: #c8ccd6;
+      font-family: 'Barlow', sans-serif;
+      font-size: 0.9rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      outline: none;
+    }
+    .sr-input::placeholder { color: rgba(200,204,214,0.3); }
+    .sr-input:focus {
+      border-color: #0093FF;
+      box-shadow: 0 0 0 3px rgba(0,147,255,0.12);
+    }
+
+    /* ── Scrollbar ── */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: #0a0a0a; }
+    ::-webkit-scrollbar-thumb { background: rgba(0,147,255,0.25); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(0,147,255,0.45); }
+
+    /* ── Stats strip ── */
+    .stat-number {
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-size: 2.8rem;
+      color: #0093FF;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      text-shadow: 0 0 20px rgba(0,147,255,0.4);
+    }
+
+    /* ── Video background ── */
+    .yt-bg {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .yt-bg iframe {
+      position: absolute;
+      top: 50%; left: 50%;
+      width: max(100%, 177.78vh);
+      height: max(100%, 56.25vw);
+      transform: translate(-50%, -50%);
+      border: none;
+    }
+    .yt-bg video {
+      position: absolute;
+      top: 50%; left: 50%;
+      min-width: 100%; min-height: 100%;
+      width: auto; height: auto;
+      transform: translate(-50%, -50%);
+      object-fit: cover;
+      filter: brightness(0.6) saturate(0.5) hue-rotate(190deg);
+    }
+    .yt-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        linear-gradient(to bottom,
+          rgba(0,0,0,0.55) 0%,
+          rgba(0,0,0,0.38) 45%,
+          rgba(0,0,0,0.72) 100%),
+        radial-gradient(ellipse 80% 55% at 50% 0%, rgba(0,147,255,0.1) 0%, transparent 65%);
+    }
+
+    /* ── Entrance animations ── */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0);    }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+    @keyframes logoPulse {
+      0%, 100% { filter: drop-shadow(0 0 28px rgba(0,147,255,0.6)) drop-shadow(0 0 56px rgba(0,147,255,0.28)); }
+      50%       { filter: drop-shadow(0 0 40px rgba(0,147,255,0.85)) drop-shadow(0 0 80px rgba(0,147,255,0.4)); }
+    }
+    @keyframes scrollBounce {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(6px); }
+    }
+    @keyframes bluePulse {
+      0%, 100% { text-shadow: 0 0 24px rgba(0,147,255,0.65), 0 0 48px rgba(0,147,255,0.3); }
+      50%       { text-shadow: 0 0 36px rgba(0,147,255,0.9), 0 0 72px rgba(0,147,255,0.5); }
+    }
+
+    .anim-logo     { animation: fadeInUp 0.9s cubic-bezier(0.22,1,0.36,1) 0.2s both, logoPulse 4s ease-in-out 1.2s infinite; }
+    .anim-label    { animation: fadeInUp 0.8s cubic-bezier(0.22,1,0.36,1) 0.45s both; }
+    .anim-h1       { animation: fadeInUp 0.9s cubic-bezier(0.22,1,0.36,1) 0.6s  both; }
+    .anim-sub      { animation: fadeInUp 0.9s cubic-bezier(0.22,1,0.36,1) 0.78s both; }
+    .anim-ctas     { animation: fadeInUp 0.9s cubic-bezier(0.22,1,0.36,1) 0.95s both; }
+    .anim-scroll   { animation: fadeIn   1.2s ease 1.6s both; }
+    .text-glow-pulse { animation: bluePulse 3s ease-in-out infinite; }
+    .scroll-arrow  { animation: scrollBounce 1.8s ease-in-out infinite; }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════ NAVBAR ═══════════ -->
+  <nav class="nav-glass fixed top-0 left-0 right-0 z-50">
+    <div style="max-width:1280px; margin:0 auto; padding:0 24px; height:68px; display:flex; align-items:center; justify-content:space-between;">
+      <img src="brand_assets/SR_Motorcycle.png" alt="Solo Ridazz" style="height:64px; object-fit:contain;" class="logo-glow">
+      <div style="display:flex; gap:40px; align-items:center;" class="hidden md:flex">
+        <a href="#community" class="nav-link">Community</a>
+        <a href="#gear"      class="nav-link">Gear</a>
+        <a href="#blog"      class="nav-link">Blog</a>
+        <a href="#videos"    class="nav-link">Videos</a>
+      </div>
+      <button class="btn-primary" style="padding:10px 22px; border-radius:6px; font-size:0.8rem;">
+        Join the Crew
+      </button>
+    </div>
+  </nav>
+
+  <!-- ═══════════ HERO ═══════════ -->
+  <section class="grain" style="min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:100px 24px 80px; position:relative; overflow:hidden; background:#0a0a0a;">
+
+    <!-- Hero video background -->
+    <div class="yt-bg">
+
+      <!-- LOCAL VIDEO (active) — swap src when YouTube link is ready -->
+      <video autoplay muted loop playsinline>
+        <source src="SR_Video/SRVideo1MOT_short.mp4" type="video/mp4">
+      </video>
+
+      <!-- YOUTUBE EMBED (inactive) — replace YOUR_VIDEO_ID and uncomment when ready, then remove the <video> above
+      <iframe
+        src="https://www.youtube.com/embed/YOUR_VIDEO_ID?autoplay=1&mute=1&loop=1&controls=0&playlist=YOUR_VIDEO_ID&showinfo=0&rel=0&modestbranding=1&iv_load_policy=3&disablekb=1&playsinline=1"
+        allow="autoplay; fullscreen"
+        allowfullscreen
+        title="Solo Ridazz background ride">
+      </iframe>
+      -->
+
+    </div>
+
+    <!-- Dark + blue overlay -->
+    <div class="yt-overlay"></div>
+
+    <!-- Hero content -->
+    <div style="position:relative; z-index:2; max-width:860px; margin:0 auto;">
+      <img src="brand_assets/SR_Log.png" alt="Solo Ridazz" class="logo-glow anim-logo" style="width:100%; max-width:520px; margin:0 auto 32px; display:block;">
+
+      <p class="section-label anim-label" style="margin-bottom:20px; opacity:0.9;">AI-Powered Motorcycle Community</p>
+
+      <h1 class="anim-h1" style="font-size:clamp(3rem,8vw,6rem); color:#c8ccd6; margin-bottom:24px;">
+        Ride Solo.<br>
+        <span class="text-glow-pulse" style="color:#0093FF;">Connect Together.</span>
+      </h1>
+
+      <p class="anim-sub" style="color:rgba(200,204,214,0.65); font-size:1.1rem; max-width:520px; margin:0 auto 44px; line-height:1.75;">
+        A new kind of rider community — built for solo riders who want real connection, street culture, and AI that actually understands the road.
+      </p>
+
+      <div class="anim-ctas" style="display:flex; gap:16px; justify-content:center; flex-wrap:wrap;">
+        <button class="btn-primary" style="padding:16px 36px; border-radius:6px; font-size:0.95rem;">
+          Join the Community
+        </button>
+        <button class="btn-outline" style="padding:16px 36px; border-radius:6px; font-size:0.95rem;">
+          Explore Gear
+        </button>
+      </div>
+    </div>
+
+    <!-- Scroll cue -->
+    <div class="anim-scroll" style="position:absolute; bottom:36px; left:50%; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:8px; opacity:0.45; z-index:2;">
+      <span style="font-family:'Rajdhani',sans-serif; font-size:0.65rem; text-transform:uppercase; letter-spacing:0.25em; color:#c8ccd6;">Scroll</span>
+      <div class="scroll-arrow" style="width:1px; height:32px; background:linear-gradient(to bottom, rgba(200,204,214,0.6), transparent);"></div>
+    </div>
+  </section>
+
+  <!-- ═══════════ STATS STRIP ═══════════ -->
+  <div style="background:#0e1014; border-top:1px solid rgba(0,147,255,0.08); border-bottom:1px solid rgba(0,147,255,0.08);">
+    <div style="max-width:1280px; margin:0 auto; padding:40px 24px; display:grid; grid-template-columns:repeat(4,1fr); gap:16px; text-align:center;">
+      <div>
+        <div class="stat-number">12K+</div>
+        <p style="color:rgba(200,204,214,0.45); font-size:0.8rem; font-family:'Rajdhani',sans-serif; text-transform:uppercase; letter-spacing:0.12em; margin-top:6px;">Riders</p>
+      </div>
+      <div>
+        <div class="stat-number">48</div>
+        <p style="color:rgba(200,204,214,0.45); font-size:0.8rem; font-family:'Rajdhani',sans-serif; text-transform:uppercase; letter-spacing:0.12em; margin-top:6px;">States</p>
+      </div>
+      <div>
+        <div class="stat-number">3.2M</div>
+        <p style="color:rgba(200,204,214,0.45); font-size:0.8rem; font-family:'Rajdhani',sans-serif; text-transform:uppercase; letter-spacing:0.12em; margin-top:6px;">Miles Logged</p>
+      </div>
+      <div>
+        <div class="stat-number">24/7</div>
+        <p style="color:rgba(200,204,214,0.45); font-size:0.8rem; font-family:'Rajdhani',sans-serif; text-transform:uppercase; letter-spacing:0.12em; margin-top:6px;">AI Support</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ AI COMMUNITY ═══════════ -->
+  <section id="community" style="padding:96px 24px; background:radial-gradient(ellipse 70% 50% at 50% 100%, rgba(0,147,255,0.04) 0%, transparent 70%), #0a0a0a;">
+    <div style="max-width:1280px; margin:0 auto;">
+      <div style="text-align:center; margin-bottom:64px;">
+        <p class="section-label" style="margin-bottom:12px;">AI-Powered Features</p>
+        <h2 style="font-size:clamp(2.4rem,5vw,3.8rem); color:#c8ccd6; margin-bottom:16px;">Built Different.<br>Riding Smarter.</h2>
+        <p style="color:rgba(200,204,214,0.45); max-width:480px; margin:0 auto; font-size:1rem;">
+          Solo Ridazz brings AI into the culture — not to replace the rider, but to power the community around them.
+        </p>
+      </div>
+
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:20px;">
+
+        <!-- Card 1 -->
+        <div class="sr-card" style="border-radius:14px; padding:28px; display:flex; flex-direction:column; gap:18px; cursor:pointer;">
+          <div class="feature-icon">
+            <svg width="22" height="22" fill="none" stroke="#0093FF" viewBox="0 0 24 24" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 6.75V15m6-6v8.25m.503 3.498l4.875-2.437c.381-.19.622-.58.622-1.006V4.82c0-.836-.88-1.38-1.628-1.006l-3.869 1.934c-.317.159-.69.159-1.006 0L9.503 3.252a1.125 1.125 0 00-1.006 0L3.622 5.689C3.24 5.88 3 6.27 3 6.695V19.18c0 .836.88 1.38 1.628 1.006l3.869-1.934c.317-.159.69-.159 1.006 0l4.994 2.497c.317.158.69.158 1.006 0z"/>
+            </svg>
+          </div>
+          <h3 style="color:#c8ccd6; font-size:1.25rem;">AI Route Finder</h3>
+          <p style="color:rgba(200,204,214,0.45); font-size:0.88rem; line-height:1.7;">Get AI-curated routes based on your ride style, bike type, and vibe. Scenic, canyon, highway — your call.</p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="sr-card" style="border-radius:14px; padding:28px; display:flex; flex-direction:column; gap:18px; cursor:pointer;">
+          <div class="feature-icon">
+            <svg width="22" height="22" fill="none" stroke="#0093FF" viewBox="0 0 24 24" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z"/>
+            </svg>
+          </div>
+          <h3 style="color:#c8ccd6; font-size:1.25rem;">Rider Matching</h3>
+          <p style="color:rgba(200,204,214,0.45); font-size:0.88rem; line-height:1.7;">AI connects you with riders who share your style, speed, and schedule. Find your crew without the noise.</p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="sr-card" style="border-radius:14px; padding:28px; display:flex; flex-direction:column; gap:18px; cursor:pointer;">
+          <div class="feature-icon">
+            <svg width="22" height="22" fill="none" stroke="#0093FF" viewBox="0 0 24 24" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007zM8.625 10.5a.375.375 0 11-.75 0 .375.375 0 01.75 0zm7.5 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/>
+            </svg>
+          </div>
+          <h3 style="color:#c8ccd6; font-size:1.25rem;">Gear Picks</h3>
+          <p style="color:rgba(200,204,214,0.45); font-size:0.88rem; line-height:1.7;">AI-powered gear recommendations based on your ride type, climate, and street style. Always fresh, always on brand.</p>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="sr-card" style="border-radius:14px; padding:28px; display:flex; flex-direction:column; gap:18px; cursor:pointer;">
+          <div class="feature-icon">
+            <svg width="22" height="22" fill="none" stroke="#0093FF" viewBox="0 0 24 24" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/>
+            </svg>
+          </div>
+          <h3 style="color:#c8ccd6; font-size:1.25rem;">AI Safety Intel</h3>
+          <p style="color:rgba(200,204,214,0.45); font-size:0.88rem; line-height:1.7;">Real-time hazard alerts, weather reads, and road condition briefings before you ever hit the throttle.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="sr-divider"></div>
+
+  <!-- ═══════════ STREET GEAR ═══════════ -->
+  <section id="gear" style="padding:96px 24px; background:radial-gradient(ellipse 60% 50% at 50% 100%, rgba(0,147,255,0.05) 0%, transparent 65%), #0a0a0a;">
+    <div style="max-width:1280px; margin:0 auto;">
+      <div style="display:flex; align-items:flex-end; justify-content:space-between; margin-bottom:48px; flex-wrap:wrap; gap:16px;">
+        <div>
+          <p class="section-label" style="margin-bottom:10px;">Premium Streetwear</p>
+          <h2 style="font-size:clamp(2.4rem,5vw,3.6rem); color:#c8ccd6;">Street Gear</h2>
+        </div>
+        <a href="#" class="btn-outline" style="padding:12px 24px; border-radius:6px; font-size:0.8rem;">View All Gear &rarr;</a>
+      </div>
+
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:20px;">
+
+        <!-- Gear 1 -->
+        <div class="sr-card" style="border-radius:14px; overflow:hidden; cursor:pointer;">
+          <div class="img-wrap" style="aspect-ratio:1/1;">
+            <img src="https://placehold.co/600x600/0a0a0a/0093FF?text=SR+Hoodie" alt="SR Electric Hoodie">
+            <div class="overlay"></div>
+            <div class="color-layer"></div>
+            <span style="position:absolute; top:14px; left:14px; z-index:4; background:#0093FF; color:#fff; font-family:'Rajdhani',sans-serif; font-weight:700; font-size:0.65rem; text-transform:uppercase; letter-spacing:0.15em; padding:4px 10px; border-radius:4px;">New Drop</span>
+          </div>
+          <div style="padding:20px 22px 22px;">
+            <h3 style="color:#c8ccd6; font-size:1.15rem; margin-bottom:4px;">SR Electric Hoodie</h3>
+            <p style="color:rgba(200,204,214,0.4); font-size:0.82rem; margin-bottom:18px;">Premium fleece · solo rider embroidered patch</p>
+            <div style="display:flex; align-items:center; justify-content:space-between;">
+              <span style="color:#0093FF; font-family:'Rajdhani',sans-serif; font-weight:700; font-size:1.5rem;">$89</span>
+              <button class="btn-primary" style="padding:9px 18px; border-radius:5px; font-size:0.75rem;">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Gear 2 -->
+        <div class="sr-card" style="border-radius:14px; overflow:hidden; cursor:pointer;">
+          <div class="img-wrap" style="aspect-ratio:1/1;">
+            <img src="https://placehold.co/600x600/0d0f14/596899?text=SR+Classic+Tee" alt="SR Classic Tee">
+            <div class="overlay"></div>
+            <div class="color-layer"></div>
+          </div>
+          <div style="padding:20px 22px 22px;">
+            <h3 style="color:#c8ccd6; font-size:1.15rem; margin-bottom:4px;">SR Classic Tee</h3>
+            <p style="color:rgba(200,204,214,0.4); font-size:0.82rem; margin-bottom:18px;">Heavy cotton · chest logo print</p>
+            <div style="display:flex; align-items:center; justify-content:space-between;">
+              <span style="color:#0093FF; font-family:'Rajdhani',sans-serif; font-weight:700; font-size:1.5rem;">$45</span>
+              <button class="btn-primary" style="padding:9px 18px; border-radius:5px; font-size:0.75rem;">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Gear 3 -->
+        <div class="sr-card" style="border-radius:14px; overflow:hidden; cursor:pointer;">
+          <div class="img-wrap" style="aspect-ratio:1/1;">
+            <img src="https://placehold.co/600x600/111318/0070CC?text=SR+Rider+Cap" alt="SR Rider Cap">
+            <div class="overlay"></div>
+            <div class="color-layer"></div>
+          </div>
+          <div style="padding:20px 22px 22px;">
+            <h3 style="color:#c8ccd6; font-size:1.15rem; margin-bottom:4px;">SR Rider Cap</h3>
+            <p style="color:rgba(200,204,214,0.4); font-size:0.82rem; margin-bottom:18px;">Structured 6-panel · embroidered chrome logo</p>
+            <div style="display:flex; align-items:center; justify-content:space-between;">
+              <span style="color:#0093FF; font-family:'Rajdhani',sans-serif; font-weight:700; font-size:1.5rem;">$38</span>
+              <button class="btn-primary" style="padding:9px 18px; border-radius:5px; font-size:0.75rem;">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="sr-divider"></div>
+
+  <!-- ═══════════ BLOG ═══════════ -->
+  <section id="blog" style="padding:96px 24px; background:#0a0a0a;">
+    <div style="max-width:1280px; margin:0 auto;">
+      <div style="display:flex; align-items:flex-end; justify-content:space-between; margin-bottom:48px; flex-wrap:wrap; gap:16px;">
+        <div>
+          <p class="section-label" style="margin-bottom:10px;">From the Community</p>
+          <h2 style="font-size:clamp(2.4rem,5vw,3.6rem); color:#c8ccd6;">Latest Posts</h2>
+        </div>
+        <a href="#" class="btn-outline" style="padding:12px 24px; border-radius:6px; font-size:0.8rem;">All Posts &rarr;</a>
+      </div>
+
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:20px;">
+
+        <!-- Post 1 -->
+        <article class="sr-card" style="border-radius:14px; overflow:hidden; cursor:pointer;">
+          <div class="img-wrap" style="height:200px;">
+            <img src="https://placehold.co/700x400/0a0a0a/0093FF?text=Ride+Culture" alt="">
+            <div class="overlay"></div>
+            <div class="color-layer"></div>
+          </div>
+          <div style="padding:22px 24px 26px;">
+            <span style="color:#0093FF; font-family:'Rajdhani',sans-serif; font-weight:700; font-size:0.65rem; text-transform:uppercase; letter-spacing:0.18em;">Ride Culture</span>
+            <h3 style="color:#c8ccd6; font-size:1.2rem; margin:10px 0 12px;">Why Solo Riders Are Building the Next Wave of Moto Culture</h3>
+            <p style="color:rgba(200,204,214,0.4); font-size:0.85rem; line-height:1.7; margin-bottom:20px;">The lone wolf is back — and this time, they're bringing AI, community, and a new kind of brotherhood.</p>
+            <div style="display:flex; align-items:center; gap:10px;">
+              <div style="width:28px; height:28px; border-radius:50%; background:rgba(0,147,255,0.12); border:1px solid rgba(0,147,255,0.25);"></div>
+              <span style="color:rgba(200,204,214,0.35); font-size:0.78rem;">G. Lashley &middot; May 12, 2026</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Post 2 -->
+        <article class="sr-card" style="border-radius:14px; overflow:hidden; cursor:pointer;">
+          <div class="img-wrap" style="height:200px;">
+            <img src="https://placehold.co/700x400/111318/596899?text=Gear+Review" alt="">
+            <div class="overlay"></div>
+            <div class="color-layer"></div>
+          </div>
+          <div style="padding:22px 24px 26px;">
+            <span style="color:#0093FF; font-family:'Rajdhani',sans-serif; font-weight:700; font-size:0.65rem; text-transform:uppercase; letter-spacing:0.18em;">Gear Review</span>
+            <h3 style="color:#c8ccd6; font-size:1.2rem; margin:10px 0 12px;">Top 5 Street Helmets for the Urban Rider in 2026</h3>
+            <p style="color:rgba(200,204,214,0.4); font-size:0.85rem; line-height:1.7; margin-bottom:20px;">Protection meets style — the helmets worth your money this season, ranked by riders who ride daily.</p>
+            <div style="display:flex; align-items:center; gap:10px;">
+              <div style="width:28px; height:28px; border-radius:50%; background:rgba(0,147,255,0.12); border:1px solid rgba(0,147,255,0.25);"></div>
+              <span style="color:rgba(200,204,214,0.35); font-size:0.78rem;">Solo Ridazz &middot; May 8, 2026</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Post 3 -->
+        <article class="sr-card" style="border-radius:14px; overflow:hidden; cursor:pointer;">
+          <div class="img-wrap" style="height:200px;">
+            <img src="https://placehold.co/700x400/0a0a0a/0070CC?text=AI+%26+Rides" alt="">
+            <div class="overlay"></div>
+            <div class="color-layer"></div>
+          </div>
+          <div style="padding:22px 24px 26px;">
+            <span style="color:#0093FF; font-family:'Rajdhani',sans-serif; font-weight:700; font-size:0.65rem; text-transform:uppercase; letter-spacing:0.18em;">AI &amp; Tech</span>
+            <h3 style="color:#c8ccd6; font-size:1.2rem; margin:10px 0 12px;">How AI is Changing the Way We Plan Rides</h3>
+            <p style="color:rgba(200,204,214,0.4); font-size:0.85rem; line-height:1.7; margin-bottom:20px;">From route optimization to real-time weather alerts — AI tools are every solo rider's best co-pilot.</p>
+            <div style="display:flex; align-items:center; gap:10px;">
+              <div style="width:28px; height:28px; border-radius:50%; background:rgba(0,147,255,0.12); border:1px solid rgba(0,147,255,0.25);"></div>
+              <span style="color:rgba(200,204,214,0.35); font-size:0.78rem;">Solo Ridazz &middot; May 2, 2026</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="sr-divider"></div>
+
+  <!-- ═══════════ VIDEOS ═══════════ -->
+  <section id="videos" style="padding:96px 24px; background:radial-gradient(ellipse 60% 50% at 50% 0%, rgba(0,147,255,0.05) 0%, transparent 65%), #0a0a0a;">
+    <div style="max-width:1280px; margin:0 auto;">
+      <div style="display:flex; align-items:flex-end; justify-content:space-between; margin-bottom:48px; flex-wrap:wrap; gap:16px;">
+        <div>
+          <p class="section-label" style="margin-bottom:10px;">Watch</p>
+          <h2 style="font-size:clamp(2.4rem,5vw,3.6rem); color:#c8ccd6;">Rider Videos</h2>
+        </div>
+        <a href="#" class="btn-outline" style="padding:12px 24px; border-radius:6px; font-size:0.8rem;">YouTube &rarr;</a>
+      </div>
+
+      <div style="display:grid; grid-template-columns:repeat(3,1fr); grid-template-rows:auto auto; gap:20px;">
+
+        <!-- Featured video (spans 2 cols) -->
+        <div class="sr-card" style="border-radius:14px; overflow:hidden; cursor:pointer; grid-column:span 2;">
+          <div class="img-wrap" style="aspect-ratio:16/9; position:relative;">
+            <img src="https://placehold.co/1200x675/0a0a0a/0093FF?text=Featured+Canyon+Run" alt="Featured Ride">
+            <div class="overlay"></div>
+            <div class="color-layer"></div>
+            <div class="play-btn">
+              <div class="play-circle">
+                <svg width="20" height="20" fill="#fff" viewBox="0 0 24 24" style="margin-left:3px;"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+            </div>
+            <div style="position:absolute; bottom:18px; left:18px; z-index:4;">
+              <span style="color:#0093FF; font-family:'Rajdhani',sans-serif; font-weight:700; font-size:0.65rem; text-transform:uppercase; letter-spacing:0.18em; display:block; margin-bottom:6px;">Featured</span>
+              <h3 style="color:#fff; font-size:1.35rem;">Solo Canyon Run — Full Route Breakdown</h3>
+            </div>
+          </div>
+        </div>
+
+        <!-- Video 2 -->
+        <div class="sr-card" style="border-radius:14px; overflow:hidden; cursor:pointer;">
+          <div class="img-wrap" style="aspect-ratio:16/9; position:relative;">
+            <img src="https://placehold.co/600x338/111318/596899?text=Gear+Drop" alt="Gear Drop">
+            <div class="overlay"></div>
+            <div class="color-layer"></div>
+            <div class="play-btn">
+              <div class="play-circle" style="width:40px; height:40px;">
+                <svg width="14" height="14" fill="#fff" viewBox="0 0 24 24" style="margin-left:2px;"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+            </div>
+            <div style="position:absolute; bottom:12px; left:14px; z-index:4;">
+              <h3 style="color:#fff; font-size:0.9rem;">New Gear Drop Unboxing</h3>
+            </div>
+          </div>
+        </div>
+
+        <!-- Video 3 -->
+        <div class="sr-card" style="border-radius:14px; overflow:hidden; cursor:pointer;">
+          <div class="img-wrap" style="aspect-ratio:16/9; position:relative;">
+            <img src="https://placehold.co/600x338/0a0a0a/0070CC?text=Night+Ride" alt="Night Ride">
+            <div class="overlay"></div>
+            <div class="color-layer"></div>
+            <div class="play-btn">
+              <div class="play-circle" style="width:40px; height:40px;">
+                <svg width="14" height="14" fill="#fff" viewBox="0 0 24 24" style="margin-left:2px;"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+            </div>
+            <div style="position:absolute; bottom:12px; left:14px; z-index:4;">
+              <h3 style="color:#fff; font-size:0.9rem;">Midnight City Ride — Full Film</h3>
+            </div>
+          </div>
+        </div>
+
+        <!-- Video 4 -->
+        <div class="sr-card" style="border-radius:14px; overflow:hidden; cursor:pointer;">
+          <div class="img-wrap" style="aspect-ratio:16/9; position:relative;">
+            <img src="https://placehold.co/600x338/111318/0093FF?text=Community+Talk" alt="Community Q&A">
+            <div class="overlay"></div>
+            <div class="color-layer"></div>
+            <div class="play-btn">
+              <div class="play-circle" style="width:40px; height:40px;">
+                <svg width="14" height="14" fill="#fff" viewBox="0 0 24 24" style="margin-left:2px;"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+            </div>
+            <div style="position:absolute; bottom:12px; left:14px; z-index:4;">
+              <h3 style="color:#fff; font-size:0.9rem;">Community Q&amp;A — Season 1</h3>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="sr-divider"></div>
+
+  <!-- ═══════════ JOIN CTA ═══════════ -->
+  <section style="padding:96px 24px; text-align:center; background:radial-gradient(ellipse 80% 60% at 50% 50%, rgba(0,147,255,0.09) 0%, transparent 70%), #0a0a0a;">
+    <div style="max-width:600px; margin:0 auto;">
+      <h2 style="font-size:clamp(2.6rem,6vw,4.5rem); color:#c8ccd6; margin-bottom:20px;">
+        Ready to Ride<br><span class="text-glow" style="color:#0093FF;">Solo Ridazz?</span>
+      </h2>
+      <p style="color:rgba(200,204,214,0.45); font-size:1.05rem; line-height:1.75; margin-bottom:44px;">
+        Join a community of riders who ride their own way. Sign up early for exclusive drops, early access, and founding member perks.
+      </p>
+      <div style="display:flex; gap:12px; max-width:440px; margin:0 auto; flex-wrap:wrap;">
+        <input type="email" placeholder="your@email.com" class="sr-input" style="flex:1; min-width:200px; padding:14px 18px; border-radius:6px;">
+        <button class="btn-primary" style="padding:14px 24px; border-radius:6px; font-size:0.82rem; white-space:nowrap;">
+          Get Early Access
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ FOOTER ═══════════ -->
+  <footer style="padding:40px 24px; border-top:1px solid rgba(255,255,255,0.04);">
+    <div style="max-width:1280px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:24px;">
+      <img src="brand_assets/SR_Motorcycle.png" alt="Solo Ridazz Motorcycle" style="height:72px; object-fit:contain;" class="logo-glow">
+      <div style="display:flex; gap:32px; flex-wrap:wrap;">
+        <a href="#" class="nav-link">Community</a>
+        <a href="#" class="nav-link">Gear</a>
+        <a href="#" class="nav-link">Blog</a>
+        <a href="#" class="nav-link">Videos</a>
+      </div>
+      <p style="color:rgba(200,204,214,0.18); font-size:0.75rem;">&copy; 2026 Solo Ridazz. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
